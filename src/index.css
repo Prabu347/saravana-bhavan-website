@@ -1,0 +1,236 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap');
+@import "tailwindcss";
+
+/* ─── Design Tokens ─── */
+@theme {
+  --color-brand-cream:      #F9F6F1;
+  --color-brand-cream-dark: #F0EBE3;
+  --color-brand-charcoal:   #1A1815;
+  --color-brand-charcoal-2: #2C2924;
+  --color-brand-terracotta: #B8482A;
+  --color-brand-terra-light:#C85A32;
+  --color-brand-gold:       #C4A47C;
+  --color-brand-gold-light: #D4B896;
+  --color-brand-gold-bright:#B8943C;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans:  "DM Sans", system-ui, -apple-system, sans-serif;
+}
+
+/* ─── Base ─── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-brand-cream);
+  color: var(--color-brand-charcoal);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ─── Mobile Safe Area ─── */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .pb-safe {
+    padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* ─── Scroll-reveal animation ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ─── Glassmorphism Navbar ─── */
+.glass-nav {
+  background-color: rgba(249, 246, 241, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(196, 164, 124, 0.18);
+  box-shadow: 0 1px 40px rgba(26, 24, 21, 0.06);
+}
+
+/* ─── Premium Button System ─── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--color-brand-terracotta);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.03em;
+  padding: 0.875rem 2rem;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease,
+              transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.2s ease;
+  box-shadow: 0 4px 20px rgba(184, 72, 42, 0.22);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn-primary:hover {
+  background-color: var(--color-brand-terra-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(184, 72, 42, 0.32);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: var(--color-brand-cream);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.875rem;
+  letter-spacing: 0.03em;
+  padding: 0.875rem 2rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(196, 164, 124, 0.4);
+  cursor: pointer;
+  transition: border-color 0.2s ease,
+              background-color 0.2s ease,
+              transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn-outline:hover {
+  border-color: rgba(196, 164, 124, 0.8);
+  background-color: rgba(196, 164, 124, 0.08);
+  transform: translateY(-2px);
+}
+.btn-outline-dark {
+  color: var(--color-brand-charcoal);
+  border-color: rgba(26, 24, 21, 0.18);
+}
+.btn-outline-dark:hover {
+  border-color: var(--color-brand-terracotta);
+  color: var(--color-brand-terracotta);
+}
+
+/* ─── Section label (eyebrow text) ─── */
+.section-label {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-brand-terracotta);
+}
+
+/* ─── Divider Line ─── */
+.gold-line {
+  display: block;
+  width: 40px;
+  height: 1.5px;
+  background: var(--color-brand-gold);
+  margin: 1rem auto;
+}
+.gold-line-left {
+  margin-left: 0;
+}
+
+/* ─── Card System ─── */
+.card-surface {
+  background-color: #fff;
+  border: 1px solid rgba(196, 164, 124, 0.14);
+  border-radius: 16px;
+  transition: border-color 0.3s ease,
+              box-shadow 0.3s ease,
+              transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.card-surface:hover {
+  border-color: rgba(196, 164, 124, 0.35);
+  box-shadow: 0 12px 40px rgba(26, 24, 21, 0.08);
+  transform: translateY(-3px);
+}
+
+/* ─── Hero overlay ─── */
+.hero-overlay {
+  background: linear-gradient(
+    105deg,
+    rgba(26, 24, 21, 0.92) 0%,
+    rgba(26, 24, 21, 0.78) 50%,
+    rgba(26, 24, 21, 0.35) 100%
+  );
+}
+
+/* ─── Image hover zoom ─── */
+.img-zoom {
+  overflow: hidden;
+}
+.img-zoom img {
+  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.img-zoom:hover img {
+  transform: scale(1.05);
+}
+
+/* ─── Star Rating ─── */
+.star-filled { color: #B8943C; }
+.star-empty  { color: #D4D0CA; }
+
+/* ─── Mobile menu animation ─── */
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.mobile-menu-enter {
+  animation: slideDown 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ─── Floating badge pulse ─── */
+@keyframes badgePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(184, 72, 42, 0.3); }
+  50%       { box-shadow: 0 0 0 6px rgba(184, 72, 42, 0); }
+}
+.badge-pulse {
+  animation: badgePulse 2.5s ease infinite;
+}
+
+/* ─── Open indicator ─── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+.open-dot {
+  animation: blink 2s ease infinite;
+}
